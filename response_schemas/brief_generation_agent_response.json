@@ -1,0 +1,91 @@
+{
+  "agent_name": "Brief Generation Agent",
+  "agent_id": "6999d96955533a893b08faf7",
+  "description": "Compiles the analysis into a structured Discovery Brief document with sections for key themes, risk areas, contradictions, recommended workshop topics, and stakeholder sentiment",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "has_module_outputs": true,
+  "file_output": true,
+  "response_schema": {
+    "brief_title": "string",
+    "executive_summary": "string",
+    "key_themes": [
+      {
+        "theme": "string",
+        "findings": "string",
+        "evidence": "string"
+      }
+    ],
+    "risk_areas": [
+      {
+        "risk": "string",
+        "impact": "string",
+        "mitigation": "string"
+      }
+    ],
+    "contradictions": [
+      {
+        "area": "string",
+        "details": "string",
+        "resolution_recommendation": "string"
+      }
+    ],
+    "sentiment_overview": "string",
+    "workshop_topics": [
+      {
+        "topic": "string",
+        "objective": "string",
+        "priority": "string"
+      }
+    ],
+    "next_steps": ["string"],
+    "message": "string"
+  },
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/discovery_brief.pdf"
+      }
+    ]
+  },
+  "example_response": {
+    "brief_title": "BPR Discovery Brief - Acme Corp Healthcare Division",
+    "executive_summary": "This Discovery Brief summarizes findings from 5 stakeholder surveys conducted for the Acme Corp BPR engagement. Key themes include manual process bottlenecks, technology readiness gaps, and mixed change readiness sentiment.",
+    "key_themes": [
+      {
+        "theme": "Manual Process Bottlenecks",
+        "findings": "4 of 5 stakeholders identified manual data entry as a primary source of delays",
+        "evidence": "Stakeholder responses Q3, Q7, Q12 consistently referenced manual workflows"
+      }
+    ],
+    "risk_areas": [
+      {
+        "risk": "Staff resistance to automation",
+        "impact": "Could delay implementation by 3-6 months",
+        "mitigation": "Implement phased rollout with comprehensive training program"
+      }
+    ],
+    "contradictions": [
+      {
+        "area": "Technology Readiness",
+        "details": "IT Director believes systems are ready; Operations Manager disagrees",
+        "resolution_recommendation": "Conduct joint technology assessment workshop"
+      }
+    ],
+    "sentiment_overview": "Overall sentiment is cautiously optimistic. Leadership strongly supports BPR but frontline staff have concerns about transition timeline and training.",
+    "workshop_topics": [
+      {
+        "topic": "Technology Readiness Assessment",
+        "objective": "Align IT and Operations on current system capabilities and gaps",
+        "priority": "High"
+      }
+    ],
+    "next_steps": [
+      "Schedule Technology Readiness Assessment workshop within 2 weeks",
+      "Develop phased training plan for frontline staff",
+      "Create detailed process documentation for undocumented workflows"
+    ],
+    "message": "Discovery Brief generated successfully with 4 key themes, 2 risk areas, and 3 recommended workshop topics."
+  }
+}

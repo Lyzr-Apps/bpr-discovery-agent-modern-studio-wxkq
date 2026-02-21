@@ -1,0 +1,150 @@
+{
+  "workflow": {
+    "name": "BPR Discovery Agent",
+    "description": "End-to-end BPR discovery workflow: questionnaire generation, survey distribution, response analysis, brief generation, and team notification",
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "Client Profile Input", "nodeCategory": "input"},
+      {"id": "questionnaire_generator", "type": "Agent", "label": "Questionnaire Generator Agent", "nodeCategory": "agent"},
+      {"id": "survey_distribution", "type": "Agent", "label": "Survey Distribution Agent", "nodeCategory": "agent"},
+      {"id": "synthesis_coordinator", "type": "Agent", "label": "Synthesis Coordinator", "nodeCategory": "agent"},
+      {"id": "response_analysis", "type": "Agent", "label": "Response Analysis Agent", "nodeCategory": "agent"},
+      {"id": "brief_generation", "type": "Agent", "label": "Brief Generation Agent", "nodeCategory": "agent"},
+      {"id": "slack_notification", "type": "Agent", "label": "Slack Notification Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Discovery Brief Output", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "questionnaire_generator"},
+      {"source": "questionnaire_generator", "target": "survey_distribution"},
+      {"source": "survey_distribution", "target": "synthesis_coordinator"},
+      {"source": "synthesis_coordinator", "target": "response_analysis"},
+      {"source": "synthesis_coordinator", "target": "brief_generation"},
+      {"source": "synthesis_coordinator", "target": "slack_notification"},
+      {"source": "slack_notification", "target": "output_node"}
+    ]
+  },
+  "knowledge_base": {
+    "rag_id": "6999d91a3dc9e9e52827844e",
+    "rag_name": "bprsurveytemplateskb0dpw",
+    "display_name": "BPR Survey Templates KB",
+    "description": "Knowledge base containing past BPR survey templates, industry-specific question banks, and discovery questionnaire best practices for Business Process Reengineering consulting"
+  },
+  "agents": {
+    "questionnaire_generator_agent": {
+      "agent_id": "6999d92fb6d5f73211681a97",
+      "name": "Questionnaire Generator Agent",
+      "description": "Searches the knowledge base of past survey templates and industry-specific question banks to generate a tailored BPR discovery questionnaire based on client profile inputs (industry, size, scope)",
+      "type": "text_with_knowledge_base",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "has_knowledge_base": true,
+      "rag_id": "6999d91a3dc9e9e52827844e",
+      "rag_name": "bprsurveytemplateskb0dpw",
+      "tools": [],
+      "managed_agents": [],
+      "file_output": false,
+      "image_output_config": null,
+      "voice_config": null,
+      "response_schema_file": "response_schemas/questionnaire_generator_agent_response.json"
+    },
+    "survey_distribution_agent": {
+      "agent_id": "6999d949067ed23a02cf7e7b",
+      "name": "Survey Distribution Agent",
+      "description": "Takes the consultant-approved questionnaire, formats it into a professional email, and sends it to all listed stakeholder email addresses via Gmail",
+      "type": "text_with_tools",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "has_knowledge_base": false,
+      "tools": ["gmail:GMAIL_SEND_EMAIL"],
+      "managed_agents": [],
+      "file_output": false,
+      "image_output_config": null,
+      "voice_config": null,
+      "response_schema_file": "response_schemas/survey_distribution_agent_response.json"
+    },
+    "response_analysis_agent": {
+      "agent_id": "6999d959766eae71f9d247f8",
+      "name": "Response Analysis Agent",
+      "description": "Analyzes all survey responses to extract key themes, contradictions between stakeholders, sentiment patterns, and identifies gaps against BPR best practices",
+      "type": "text_sub_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_knowledge_base": false,
+      "tools": [],
+      "managed_agents": [],
+      "managed_by": "synthesis_coordinator",
+      "file_output": false,
+      "image_output_config": null,
+      "voice_config": null,
+      "response_schema_file": "response_schemas/response_analysis_agent_response.json"
+    },
+    "brief_generation_agent": {
+      "agent_id": "6999d96955533a893b08faf7",
+      "name": "Brief Generation Agent",
+      "description": "Compiles the analysis into a structured Discovery Brief document with sections for key themes, risk areas, contradictions, recommended workshop topics, and stakeholder sentiment",
+      "type": "file_output_sub_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "has_knowledge_base": false,
+      "tools": [],
+      "managed_agents": [],
+      "managed_by": "synthesis_coordinator",
+      "file_output": true,
+      "image_output_config": null,
+      "voice_config": null,
+      "response_schema_file": "response_schemas/brief_generation_agent_response.json"
+    },
+    "synthesis_coordinator": {
+      "agent_id": "6999d988793564beb34c2378",
+      "name": "Synthesis Coordinator",
+      "description": "Orchestrates the response analysis and brief generation workflow--routes accumulated survey responses to sub-agents and aggregates outputs into a final Discovery Brief",
+      "type": "manager_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_knowledge_base": false,
+      "tools": [],
+      "managed_agents": [
+        {"id": "6999d959766eae71f9d247f8", "name": "Response Analysis Agent"},
+        {"id": "6999d96955533a893b08faf7", "name": "Brief Generation Agent"}
+      ],
+      "file_output": false,
+      "image_output_config": null,
+      "voice_config": null,
+      "response_schema_file": "response_schemas/synthesis_coordinator_response.json"
+    },
+    "slack_notification_agent": {
+      "agent_id": "6999d978793564beb34c236e",
+      "name": "Slack Notification Agent",
+      "description": "Sends a formatted notification to the designated Slack channel when synthesis is complete and the Discovery Brief is ready for review",
+      "type": "text_with_tools",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "has_knowledge_base": false,
+      "tools": ["slack:SLACK_SENDS_A_MESSAGE_TO_A_SLACK_CHANNEL"],
+      "managed_agents": [],
+      "file_output": false,
+      "image_output_config": null,
+      "voice_config": null,
+      "response_schema_file": "response_schemas/slack_notification_agent_response.json"
+    }
+  },
+  "agent_ids": [
+    "6999d92fb6d5f73211681a97",
+    "6999d949067ed23a02cf7e7b",
+    "6999d959766eae71f9d247f8",
+    "6999d96955533a893b08faf7",
+    "6999d988793564beb34c2378",
+    "6999d978793564beb34c236e"
+  ]
+}

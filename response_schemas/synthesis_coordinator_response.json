@@ -1,0 +1,35 @@
+{
+  "agent_name": "Synthesis Coordinator",
+  "agent_id": "6999d988793564beb34c2378",
+  "description": "Orchestrates the response analysis and brief generation workflow--routes accumulated survey responses to sub-agents and aggregates outputs into a final Discovery Brief",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "is_manager": true,
+  "managed_agents": [
+    {"id": "6999d959766eae71f9d247f8", "name": "Response Analysis Agent"},
+    {"id": "6999d96955533a893b08faf7", "name": "Brief Generation Agent"}
+  ],
+  "response_schema": {
+    "status": "string",
+    "analysis_summary": "string",
+    "key_themes_count": "number",
+    "contradictions_count": "number",
+    "gaps_count": "number",
+    "brief_status": "string",
+    "workshop_topics_count": "number",
+    "overall_sentiment": "string",
+    "message": "string"
+  },
+  "example_response": {
+    "status": "completed",
+    "analysis_summary": "Response analysis identified 4 key themes, 2 contradictions, and 3 gaps against BPR best practices. Overall sentiment is cautiously optimistic.",
+    "key_themes_count": 4,
+    "contradictions_count": 2,
+    "gaps_count": 3,
+    "brief_status": "generated",
+    "workshop_topics_count": 3,
+    "overall_sentiment": "Cautiously Optimistic",
+    "message": "Synthesis complete. Discovery Brief has been generated and is ready for review."
+  }
+}

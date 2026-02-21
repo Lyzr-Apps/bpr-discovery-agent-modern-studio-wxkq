@@ -1,0 +1,39 @@
+{
+  "agent_name": "Survey Distribution Agent",
+  "agent_id": "6999d949067ed23a02cf7e7b",
+  "description": "Takes the consultant-approved questionnaire, formats it into a professional email, and sends it to all listed stakeholder email addresses via Gmail",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "emails_sent": "number",
+    "recipients": [
+      {
+        "name": "string",
+        "email": "string",
+        "send_status": "string"
+      }
+    ],
+    "subject_line": "string",
+    "message": "string"
+  },
+  "example_response": {
+    "status": "completed",
+    "emails_sent": 5,
+    "recipients": [
+      {
+        "name": "John Smith",
+        "email": "john.smith@example.com",
+        "send_status": "sent"
+      },
+      {
+        "name": "Jane Doe",
+        "email": "jane.doe@example.com",
+        "send_status": "sent"
+      }
+    ],
+    "subject_line": "BPR Discovery Survey - Acme Corp",
+    "message": "Successfully sent the BPR discovery survey to all 5 stakeholders."
+  }
+}

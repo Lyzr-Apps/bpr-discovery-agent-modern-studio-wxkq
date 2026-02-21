@@ -1,0 +1,22 @@
+{
+  "agent_name": "Slack Notification Agent",
+  "agent_id": "6999d978793564beb34c236e",
+  "description": "Sends a formatted notification to the designated Slack channel when synthesis is complete and the Discovery Brief is ready for review",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "channel": "string",
+    "message_sent": "string",
+    "timestamp": "string",
+    "confirmation": "string"
+  },
+  "example_response": {
+    "status": "delivered",
+    "channel": "#bpr-discovery",
+    "message_sent": "BPR Discovery Brief Ready - Acme Corp: Synthesis complete with 4 key themes, 2 contradictions, and 3 workshop topics identified. The Discovery Brief is now available for review.",
+    "timestamp": "2026-02-21T14:30:00Z",
+    "confirmation": "Message successfully delivered to #bpr-discovery channel."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "agent_name": "Questionnaire Generator Agent",
+  "agent_id": "6999d92fb6d5f73211681a97",
+  "description": "Searches the knowledge base of past survey templates and industry-specific question banks to generate a tailored BPR discovery questionnaire based on client profile inputs (industry, size, scope)",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "questionnaire_title": "string",
+    "industry_focus": "string",
+    "questions": [
+      {
+        "id": "string",
+        "category": "string",
+        "question_text": "string",
+        "question_type": "string",
+        "options": ["string"]
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "questionnaire_title": "BPR Discovery Questionnaire - Healthcare Industry",
+    "industry_focus": "Healthcare",
+    "questions": [
+      {
+        "id": "Q1",
+        "category": "Current Process",
+        "question_text": "Describe the current end-to-end patient intake process from initial contact to registration completion.",
+        "question_type": "open-ended",
+        "options": []
+      },
+      {
+        "id": "Q2",
+        "category": "Pain Points",
+        "question_text": "On a scale of 1-5, rate the severity of process bottlenecks in your department.",
+        "question_type": "rating",
+        "options": ["1 - Minimal", "2 - Low", "3 - Moderate", "4 - High", "5 - Critical"]
+      }
+    ],
+    "summary": "A 15-question tailored questionnaire covering current processes, pain points, stakeholder impact, technology landscape, and desired outcomes for the healthcare industry."
+  }
+}
